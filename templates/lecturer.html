@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">📚</div>
+    <nav>
+      <a href="{{ url_for('lecturer_dashboard') }}" class="active">Dashboard</a>
+      <a href="{{ url_for('modules_page') }}">Modules</a>
+      <a href="{{ url_for('results_page') }}">Results</a>
+      <a href="{{ url_for('upload_marks') }}">Upload Marks</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>Lecturer</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Welcome, {{ username }}!</h2>
+      <p>Manage modules and student results from here.</p>
+    </section>
+
+    <section class="cards-section">
+      <div class="cards">
+        <div class="card"><strong>12</strong><br><small>Modules</small></div>
+        <div class="card"><strong>240</strong><br><small>Students</small></div>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

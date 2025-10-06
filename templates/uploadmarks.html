@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Upload Marks{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">📚</div>
+    <nav>
+      <a href="{{ url_for('lecturer_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('modules_page') }}">Modules</a>
+      <a href="{{ url_for('upload_marks') }}" class="active">Upload Marks</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>Lecturer</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Upload Marks</h2>
+      <p>Submit student marks for modules.</p>
+    </section>
+
+    <section class="cards-section">
+      <form method="post" action="{{ url_for('upload_marks') }}">
+        <label for="student">Student Username:</label>
+        <input type="text" id="student" name="student" required>
+
+        <label for="module">Module:</label>
+        <input type="text" id="module" name="module" required>
+
+        <label for="marks">Marks:</label>
+        <input type="number" id="marks" name="marks" required>
+
+        <button type="submit">Upload</button>
+      </form>
+    </section>
+  </main>
+</div>
+{% endblock %}

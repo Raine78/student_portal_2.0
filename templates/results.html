@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">{% if role == 'admin' %}⚙{% elif role == 'lecturer' %}📚{% else %}🎓{% endif %}</div>
+    <nav>
+      <a href="{{ url_for(role + '_dashboard') }}">Dashboard</a>
+      {% if role != 'admin' %}<a href="{{ url_for('results_page') }}" class="active">Results</a>{% endif %}
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search results...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>{{ role|capitalize }}</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Results</h2>
+      <p>View your module results and grades here.</p>
+    </section>
+
+    <section class="cards-section">
+      <table>
+        <tr>
+          <th>Module</th>
+          <th>Grade</th>
+          <th>Credits</th>
+        </tr>
+        <tr>
+          <td>CS101</td>
+          <td>A</td>
+          <td>15</td>
+        </tr>
+        <tr>
+          <td>CS102</td>
+          <td>B+</td>
+          <td>15</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</div>
+{% endblock %}

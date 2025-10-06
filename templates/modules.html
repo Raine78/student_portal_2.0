@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Modules{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">{% if role == 'admin' %}⚙{% elif role == 'lecturer' %}📚{% else %}🎓{% endif %}</div>
+    <nav>
+      <a href="{{ url_for(role + '_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('modules_page') }}" class="active">Modules</a>
+      {% if role == 'admin' %}<a href="{{ url_for('manage_users') }}">Manage Users</a>{% endif %}
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search modules...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>{{ role|capitalize }}</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Modules</h2>
+      <p>View all available modules and details.</p>
+    </section>
+
+    <section class="cards-section">
+      <table>
+        <tr>
+          <th>Module Code</th>
+          <th>Module Name</th>
+          <th>Credits</th>
+        </tr>
+        <tr>
+          <td>CS101</td>
+          <td>Introduction to Programming</td>
+          <td>15</td>
+        </tr>
+        <tr>
+          <td>CS102</td>
+          <td>Data Structures</td>
+          <td>15</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</div>
+{% endblock %}

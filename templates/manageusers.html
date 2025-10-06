@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">⚙</div>
+    <nav>
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('manage_users') }}" class="active">Manage Users</a>
+      <a href="{{ url_for('modules_page') }}">Modules</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search users...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>Admin</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Manage Users</h2>
+      <p>Add, edit, or remove students and lecturers here.</p>
+    </section>
+
+    <section class="cards-section">
+      <!-- Example user table -->
+      <table>
+        <tr>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+        <tr>
+          <td>student1</td>
+          <td>Student</td>
+          <td>Edit | Delete</td>
+        </tr>
+        <tr>
+          <td>lecturer1</td>
+          <td>Lecturer</td>
+          <td>Edit | Delete</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+</div>
+{% endblock %}

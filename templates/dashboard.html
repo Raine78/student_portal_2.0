@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ role|capitalize }} Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">⚙</div>
+    <nav>
+      <a href="{{ url_for(role + '_dashboard') }}" class="active">Dashboard</a>
+      {% if role == 'admin' %}
+        <a href="{{ url_for('manage_users') }}">Manage Users</a>
+        <a href="{{ url_for('modules_page') }}">Modules</a>
+      {% elif role == 'lecturer' %}
+        <a href="{{ url_for('modules_page') }}">Modules</a>
+        <a href="{{ url_for('results_page') }}">Results</a>
+        <a href="{{ url_for('upload_marks') }}">Upload Marks</a>
+      {% elif role == 'student' %}
+        <a href="{{ url_for('new_registration') }}">Register Modules</a>
+        <a href="{{ url_for('results_page') }}">Results</a>
+      {% endif %}
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>{{ role|capitalize }}</small></div>
+      </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+      <h2>Welcome, {{ username }}!</h2>
+      <p>{% if role == 'admin' %}Manage users and system settings.{% elif role == 'lecturer' %}Manage modules and student results.{% else %}Register for modules and check results.{% endif %}</p>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+      <div class="cards">
+        {% if role == 'admin' %}
+          <div class="card"><strong>103</strong><br><small>Students</small></div>
+          <div class="card"><strong>60</strong><br><small>Lecturers</small></div>
+        {% elif role == 'lecturer' %}
+          <div class="card"><strong>12</strong><br><small>Modules</small></div>
+          <div class="card"><strong>240</strong><br><small>Students</small></div>
+        {% elif role == 'student' %}
+          <div class="card"><strong>6</strong><br><small>Registered Modules</small></div>
+          <div class="card"><strong>45</strong><br><small>Credits</small></div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+</div>
+{% endblock %}

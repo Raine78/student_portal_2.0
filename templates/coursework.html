@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Work Marks</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <body class="dashboard">
+
+  <aside class="sidebar">
+    <div class="logo">
+      🎓
+    </div>
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <a href="newregistration.html">New Registration</a>
+      <a href="results.html">Examination Results</a>
+      <a href="coursework.html">Continuos Assessment</a>
+    </nav>
+    <a href="index.html" class="logout">Logout</a>
+  </aside>
+  
+  <main class="content">
+    <h1>Course Work Marks</h1>
+    
+  <table>
+        <tr>
+            <th>Academic Year</th>
+            <th>2024</th>
+        </tr>
+        <tr>
+            <th>Course Code</th>
+            <th>SCS1101</th>
+        </tr>
+        <tr>
+            <th>Course Name</th>
+            <th>Introduction To Computer Science</th>
+            </tr>
+            <tr>
+                <th>Mark</th>
+                <th>Overall Assessment</th>
+            </tr>
+            <tr>
+                <th>Classification</th>
+                <th>85.00</th>
+            </tr>
+      </table>
+      </main>
+      </section>
+      </body>
+      </head>
+      </html>
+      {% extends "base.html" %}
+{% block content %}
+<h1>Coursework Page</h1>
+<!-- Coursework content here -->
+{% endblock %}
