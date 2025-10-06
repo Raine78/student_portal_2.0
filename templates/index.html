@@ -1,79 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>School Portal Login</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
 
-  <div class="login-container">
-    <div class="login-card">
-      <!-- Dynamic role icon -->
-      <span class="role-icon" id="roleIcon">🎓</span>
-      <h2>School Portal</h2>
-      <p>Login to access your dashboard</p>
+{% block content %}
+<div class="login-container">
+  <div class="login-card">
+    <h2>Login</h2>
+    <p>Enter your details to login</p>
+    <form method="POST">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" placeholder="Enter your username" required>
 
-      <!-- Flash messages -->
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <ul class="flashes">
-            {% for category, msg in messages %}
-              <li class="flash {{ category }}">{{ msg }}</li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      {% endwith %}
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Enter your password" required>
 
-      <form id="loginForm" method="post" action="{{ url_for('index') }}">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+      <label for="role">Login As</label>
+      <select name="role" id="role" required>
+        <option value="student">Student</option>
+        <option value="lecturer">Lecturer</option>
+        <option value="admin">Admin</option>
+      </select>
 
-        <label for="password">Password</label>
-        <div class="password-container">
-          <input type="password" id="password" name="password" placeholder="Enter your password" required>
-          <span class="toggle-password" onclick="togglePassword()">👁️</span>
-        </div>
-
-        <label for="role">Login As</label>
-        <select id="role" name="role" required onchange="updateRoleIcon()">
-          <option value="student">Student</option>
-          <option value="lecturer">Lecturer</option>
-          <option value="admin">Admin</option>
-        </select>
-
-        <button type="submit">Login</button>
-      </form>
-
-      <p class="note">Forgot password? <a href="#">Reset here</a></p>
-    </div>
+      <button type="submit">Login</button>
+    </form>
+    <p class="note">Forgot password? <a href="#">Reset here</a></p>
   </div>
-
-  {% raw %}
-  <script>
-    // Toggle show/hide password
-    function togglePassword() {
-      const pwd = document.getElementById("password");
-      const icon = document.querySelector(".toggle-password");
-      if (pwd.type === "password") {
-        pwd.type = "text";
-        icon.textContent = "🙈";
-      } else {
-        pwd.type = "password";
-        icon.textContent = "👁️";
-      }
-    }
-
-    // Update role icon dynamically
-    function updateRoleIcon() {
-      const role = document.getElementById("role").value;
-      const icon = document.getElementById("roleIcon");
-      if (role === "student") icon.textContent = "🎓";
-      else if (role === "lecturer") icon.textContent = "📚";
-      else if (role === "admin") icon.textContent = "⚙";
-    }
-  </script>
-  {% endraw %}
-
-</body>
-</html>
+</div>
+{% endblock %}

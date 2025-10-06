@@ -2,6 +2,37 @@
 {% block title %}Student Dashboard{% endblock %}
 
 {% block content %}
-<h1>Welcome, {{ username }} ({{ role|capitalize }})</h1>
-<p>This is the student dashboard.</p>
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="logo">🎓</div>
+    <nav>
+      <a href="{{ url_for('student_dashboard') }}" class="active">Dashboard</a>
+      <a href="{{ url_for('new_registration') }}">Register Modules</a>
+      <a href="{{ url_for('results_page') }}">Results</a>
+    </nav>
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <input type="text" placeholder="Search...">
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
+        <div><strong>{{ username }}</strong><br><small>Student</small></div>
+      </div>
+    </header>
+
+    <section class="banner">
+      <h2>Welcome, {{ username }}!</h2>
+      <p>Register for modules and check your results.</p>
+    </section>
+
+    <section class="cards-section">
+      <div class="cards">
+        <div class="card"><strong>6</strong><br><small>Registered Modules</small></div>
+        <div class="card"><strong>45</strong><br><small>Credits</small></div>
+      </div>
+    </section>
+  </main>
+</div>
 {% endblock %}

@@ -28,16 +28,24 @@
 
     <section class="cards-section">
       <form method="post" action="{{ url_for('upload_marks') }}">
-        <label for="student">Student Username:</label>
-        <input type="text" id="student" name="student" required>
+        <label for="student">Select Student</label>
+        <select id="student" name="student" required>
+          <option value="">--Select--</option>
+          <option value="student1">student1</option>
+          <option value="student2">student2</option>
+        </select>
 
-        <label for="module">Module:</label>
-        <input type="text" id="module" name="module" required>
+        <label for="module">Select Module</label>
+        <select id="module" name="module" required>
+          <option value="">--Select--</option>
+          <option value="CS101">CS101</option>
+          <option value="CS102">CS102</option>
+        </select>
 
-        <label for="marks">Marks:</label>
-        <input type="number" id="marks" name="marks" required>
+        <label for="marks">Marks</label>
+        <input type="number" id="marks" name="marks" placeholder="Enter marks" required>
 
-        <button type="submit">Upload</button>
+        <button type="submit">Upload Marks</button>
       </form>
     </section>
   </main>

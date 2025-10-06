@@ -28,10 +28,7 @@ def role_required(role):
         def decorated_function(*args, **kwargs):
             if session.get("role") != role:
                 flash("Access denied", "error")
-                # Fallback to login if role is missing
-                if not session.get("role"):
-                    return redirect(url_for("index"))
-                return redirect(url_for(f"{session.get('role')}_dashboard"))
+                return redirect(url_for(session.get("role") + "_dashboard"))
             return f(*args, **kwargs)
         return decorated_function
     return decorator
@@ -62,26 +59,26 @@ def index():
 @login_required
 @role_required("admin")
 def admin_dashboard():
-    return render_template("admin.html", username=session["username"], role=session["role"])
+    return render_template("admin.html", username=session["username"])
 
 @app.route("/lecturer")
 @login_required
 @role_required("lecturer")
 def lecturer_dashboard():
-    return render_template("lecturer.html", username=session["username"], role=session["role"])
+    return render_template("lecturer.html", username=session["username"])
 
 @app.route("/student")
 @login_required
 @role_required("student")
 def student_dashboard():
-    return render_template("student.html", username=session["username"], role=session["role"])
+    return render_template("student.html", username=session["username"])
 
 # ----------------- MANAGE USERS (Admin) -----------------
 @app.route("/manageusers")
 @login_required
 @role_required("admin")
 def manage_users():
-    return render_template("manageusers.html", username=session["username"], role=session["role"])
+    return render_template("manageusers.html", username=session["username"])
 
 # ----------------- MODULES (All users) -----------------
 @app.route("/modules")
@@ -98,7 +95,7 @@ def new_registration():
         module = request.form["module"]
         flash(f"Module {module} registered successfully!", "success")
         return redirect(url_for("new_registration"))
-    return render_template("newregistration.html", username=session["username"], role=session["role"])
+    return render_template("newregistration.html", username=session["username"])
 
 # ----------------- RESULTS (Student & Lecturer) -----------------
 @app.route("/results")
@@ -117,7 +114,7 @@ def upload_marks():
         marks = request.form["marks"]
         flash(f"Marks {marks} uploaded for {student} ({module})", "success")
         return redirect(url_for("upload_marks"))
-    return render_template("uploadmarks.html", username=session["username"], role=session["role"])
+    return render_template("uploadmarks.html", username=session["username"])
 
 # ----------------- LOGOUT -----------------
 @app.route("/logout")

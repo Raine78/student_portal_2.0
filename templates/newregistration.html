@@ -29,7 +29,11 @@
     <section class="cards-section">
       <form method="post" action="{{ url_for('new_registration') }}">
         <label for="module">Select Module</label>
-        <input type="text" id="module" name="module" required>
+        <select id="module" name="module" required>
+          <option value="">--Select--</option>
+          <option value="CS101">CS101 - Introduction to Programming</option>
+          <option value="CS102">CS102 - Data Structures</option>
+        </select>
         <button type="submit">Register Module</button>
       </form>
     </section>
