@@ -1,50 +1,59 @@
-{% extends "base.html" %}
-{% block title %}Results{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block content %}
-<div class="dashboard-container">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Work Marks</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+
+<body class="dashboard">
+
   <aside class="sidebar">
-    <div class="logo">{% if role == 'admin' %}⚙{% elif role == 'lecturer' %}📚{% else %}🎓{% endif %}</div>
+    <div class="logo">
+      🎓
+    </div>
     <nav>
-      <a href="{{ url_for(role + '_dashboard') }}">Dashboard</a>
-      {% if role != 'admin' %}<a href="{{ url_for('results_page') }}" class="active">Results</a>{% endif %}
+      <a href="#" class="active">Dashboard</a>
+      <a href="newregistration.html">New Registration</a>
+      <a href="results.html">Examination Results</a>
+      <a href="coursework.html">Continuos Assessment</a>
     </nav>
-    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    <a href="index.html" class="logout">Logout</a>
   </aside>
 
   <main class="content">
-    <header class="topbar">
-      <input type="text" placeholder="Search results...">
-      <div class="profile">
-        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
-        <div><strong>{{ username }}</strong><br><small>{{ role|capitalize }}</small></div>
-      </div>
-    </header>
+    <h1>Course Work Marks</h1>
+    <table>
+      <tr>
+        <th>Academic Year</th>
+        <th>2024</th>
+      </tr>
+      <tr>
+        <th>Course Code</th>
+        <th>SCS1101</th>
+      </tr>
+      <tr>
+        <th>Course Name</th>
+        <th>Introduction To Computer Science</th>
+      </tr>
+      <tr>
+        <th>Mark</th>
+        <th>66</th>
+      </tr>
+      <tr>
+        <th>Classification</th>
+        <th>2.1</th>
+      </tr>
+      <tr>
+        <th>Part</th>
+        <th>1</th>
+      </tr>
+      <tr>
+        <th>Semester</th>
+        <th>1</th>
+      </tr>
+    </table>
+</body>
+</head>
 
-    <section class="banner">
-      <h2>Results</h2>
-      <p>View module results and grades here.</p>
-    </section>
-
-    <section class="cards-section">
-      <table>
-        <tr>
-          <th>Module</th>
-          <th>Grade</th>
-          <th>Credits</th>
-        </tr>
-        <tr>
-          <td>CS101</td>
-          <td>A</td>
-          <td>15</td>
-        </tr>
-        <tr>
-          <td>CS102</td>
-          <td>B+</td>
-          <td>15</td>
-        </tr>
-      </table>
-    </section>
-  </main>
-</div>
-{% endblock %}
+</html>

@@ -1,39 +1,62 @@
-{% extends "base.html" %}
-{% block title %}Lecturer Dashboard{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block content %}
-<div class="dashboard-container">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecturer Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="dashboard">
+
   <aside class="sidebar">
-    <div class="logo">📚</div>
+    <div class="logo">👨‍🏫</div>
     <nav>
-      <a href="{{ url_for('lecturer_dashboard') }}" class="active">Dashboard</a>
-      <a href="{{ url_for('modules_page') }}">Modules</a>
-      <a href="{{ url_for('results_page') }}">Results</a>
-      <a href="{{ url_for('upload_marks') }}">Upload Marks</a>
+      <a href="#" class="active">Dashboard</a>
+      <a href="../templates/modules.html">My Modules</a>
+      <a href="../templates/upload_marks.html">Upload Marks</a>
+      <a href="#">Student List</a>
+      <a href="#">Reports</a>
     </nav>
-    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    <a href="../index.html" class="logout">Logout</a>
   </aside>
-
   <main class="content">
+
     <header class="topbar">
       <input type="text" placeholder="Search...">
       <div class="profile">
-        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
-        <div><strong>{{ username }}</strong><br><small>Lecturer</small></div>
+        <img src="https://via.placeholder.com/40" alt="Profile">
+        <div>
+          <p>Prof John</p>
+          <small>Lecturer</small>
+        </div>
       </div>
     </header>
 
     <section class="banner">
-      <h2>Welcome, {{ username }}!</h2>
-      <p>Manage modules and student results from here.</p>
+      <h2>Personal Details </h2>
+      <p>ID Number:.</p>
+      <p>Cell Number:</p>
+      <p>EC Number:</p>
     </section>
 
-    <section class="cards-section">
+    <section>
+      <h3>Daily Notices</h3>
       <div class="cards">
-        <div class="card"><strong>12</strong><br><small>Modules</small></div>
-        <div class="card"><strong>240</strong><br><small>Students</small></div>
+        <div class="card notice">
+          <strong>Prelim Payment Due</strong>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a href="#">See more</a>
+        </div>
+        <div class="card notice">
+          <strong>Exam Schedule</strong>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a href="#">See more</a>
+        </div>
       </div>
+
     </section>
   </main>
-</div>
-{% endblock %}
+</body>
+
+</html>

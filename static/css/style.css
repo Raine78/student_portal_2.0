@@ -1,318 +1,291 @@
-/* ================= GENERAL STYLES ================= */
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(to right, #6a11cb, #2575fc);
+
+* {
   margin: 0;
-}
-
-/* ----------------- FLASH MESSAGES ----------------- */
-.flashes {
-  list-style: none;
   padding: 0;
-  margin: 15px auto;
-  width: 350px;
-}
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
 
-.flash {
-  padding: 10px;
-  border-radius: 8px;
-  text-align: center;
-  margin-bottom: 10px;
-  font-weight: 500;
-}
-.flash.success { background-color: #d4edda; color: #155724; }
-.flash.error { background-color: #f8d7da; color: #721c24; }
-
-/* ================= LOGIN PAGE ================= */
-.login-container {
+.login-page {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
+  background: linear-gradient(120deg, #7b2ff7, #f107a3);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
 }
 
 .login-card {
   background: white;
-  padding: 40px;
+  padding: 2rem;
   border-radius: 15px;
-  width: 350px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
-  position: relative;
-  margin: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
 }
 
-.login-card:hover { transform: translateY(-5px); }
-
 .login-card h2 {
-  text-align: center;
-  margin-bottom: 10px;
-  color: #333;
+  margin-bottom: 0.5rem;
 }
 
 .login-card p {
-  text-align: center;
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 20px;
+  margin-bottom: 1.5rem;
+  color: #555;
 }
 
-.role-icon {
-  font-size: 50px;
-  display: block;
-  text-align: center;
-  margin-bottom: 10px;
-  color: #2575fc;
-  transition: color 0.3s ease;
-}
-
-/* FORM ELEMENTS */
 .login-card form {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+  text-align: left;
 }
 
 .login-card label {
-  margin-bottom: 5px;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #555;
 }
 
 .login-card input,
 .login-card select {
-  padding: 12px;
-  margin-bottom: 15px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ddd;
   border-radius: 8px;
-  border: 1px solid #ccc;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.login-card input:focus,
-.login-card select:focus {
-  border-color: #2575fc;
-  outline: none;
-  box-shadow: 0 0 5px rgba(37,117,252,0.5);
+  font-size: 1rem;
 }
 
 .login-card button {
-  padding: 12px;
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  color: white;
   border: none;
   border-radius: 8px;
-  background: #2575fc;
-  color: white;
-  font-weight: bold;
+  padding: 0.8rem;
+  font-size: 1rem;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
+  transition: 0.3s;
 }
 
 .login-card button:hover {
-  background: #6a11cb;
-  transform: translateY(-2px);
-}
-
-.password-container {
-  position: relative;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: #666;
+  opacity: 0.9;
 }
 
 .note {
-  text-align: center;
-  font-size: 12px;
-  margin-top: 15px;
+  margin-top: 1rem;
+  font-size: 0.9rem;
 }
-
-a {
-  color: #2575fc;
+.note a {
+  color: #7b2ff7;
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
-a:hover { color: #6a11cb; }
-
-/* ================= DASHBOARD LAYOUT ================= */
-.dashboard-container {
-  display: flex;
-  min-height: 100vh;
-  background: #f4f7fc;
+}
+form input, form select, form button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
 }
 
-/* ----------------- SIDEBAR ----------------- */
-.sidebar {
-  width: 220px;
-  background: #2575fc;
+form button {
+  background: #003366;
   color: white;
-  padding: 20px 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+form button:hover {
+  background: #0056b3;
+}
+
+
+.login-container {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 350px;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+  color: #003366;
+}
+
+.login-container input {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
+
+body.dashboard {
+  display: flex;
+  background: #f4f3fb;
+  color: #333;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #7b2ff7, #f107a3);
+  color: white;
+  padding: 2rem 1rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  border-radius: 0 20px 20px 0;
 }
 
 .sidebar .logo {
-  font-size: 30px;
+  font-size: 2rem;
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 2rem;
+}
+
+.sidebar nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .sidebar nav a {
-  display: block;
-  color: white;
-  padding: 12px 20px;
-  margin: 5px 0;
-  border-radius: 8px;
-  transition: background 0.3s ease;
   text-decoration: none;
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  transition: background 0.3s;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-  background: #6a11cb;
+  background: rgba(255,255,255,0.2);
 }
 
-.sidebar .logout {
-  padding: 12px 20px;
-  margin-top: 20px;
-  background: #ff4d4d;
+.logout {
+  text-decoration: none;
   color: white;
+  background: rgba(0,0,0,0.2);
+  padding: 0.6rem 1rem;
   border-radius: 8px;
   text-align: center;
-  text-decoration: none;
+  margin-top: 2rem;
 }
 
-.sidebar .logout:hover { background: #ff1a1a; }
-
-/* ----------------- MAIN CONTENT ----------------- */
 .content {
   flex: 1;
-  padding: 20px 30px;
+  padding: 2rem;
+  overflow-y: auto;
 }
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 2rem;
 }
 
 .topbar input {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  width: 300px;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #ddd;
 }
 
 .topbar .profile {
   display: flex;
   align-items: center;
+  gap: 0.8rem;
 }
 
 .topbar .profile img {
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
-  margin-right: 10px;
 }
 
-/* ----------------- BANNER ----------------- */
 .banner {
-  background: white;
-  padding: 20px;
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  color: white;
+  padding: 1.5rem;
   border-radius: 15px;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
 }
 
-/* ----------------- CARDS ----------------- */
-.cards-section .cards {
+.banner h2 {
+  margin-bottom: 0.5rem;
+}
+
+
+.cards {
   display: flex;
-  gap: 20px;
+  gap: 1.5rem;
+  margin: 1rem 0 2rem;
   flex-wrap: wrap;
 }
 
 .card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   flex: 1;
-  min-width: 120px;
-  background: #2575fc;
+  min-width: 200px;
+}
+
+.card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.card.course button {
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
   color: white;
-  padding: 20px;
-  border-radius: 15px;
-  text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
-
-.card small {
-  font-weight: 400;
-  opacity: 0.8;
-}
-
-/* ----------------- FORMS (UPLOAD/REGISTRATION) ----------------- */
-form input, form select, form textarea {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-form input:focus, form select:focus, form textarea:focus {
-  border-color: #2575fc;
-  box-shadow: 0 0 5px rgba(37,117,252,0.5);
-}
-
-form button {
-  padding: 12px;
+  padding: 0.5rem 1rem;
   border: none;
   border-radius: 8px;
-  background: #2575fc;
-  color: white;
-  font-weight: bold;
+  margin-top: 0.5rem;
   cursor: pointer;
-  transition: background 0.3s ease, transform 0.2s ease;
 }
 
-form button:hover {
-  background: #6a11cb;
-  transform: translateY(-2px);
+.card.course button:hover {
+  opacity: 0.9;
 }
 
-/* ----------------- TABLES ----------------- */
+.card.notice strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.card.notice a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: #7b2ff7;
+  text-decoration: none;
+}
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 20px;
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
+  margin: 10px 0;
 }
 
-table th, table td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
 }
 
-table th {
-  background: #2575fc;
+th {
+  background:#615f61;
   color: white;
 }
 
-/* ----------------- RESPONSIVE ----------------- */
-@media screen and (max-width: 768px) {
-  .dashboard-container { flex-direction: column; }
-  .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
-  .sidebar nav a { margin: 0 5px; }
-  .cards-section .cards { flex-direction: column; }
+section {
+  margin-bottom: 20px;
 }

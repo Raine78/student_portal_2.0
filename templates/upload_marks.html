@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Lecturer Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="dashboard">
+  <aside class="sidebar">
+    <div class="logo">👨‍🏫</div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="modules.html">My Modules</a>
+      <a href="uploadmarks.html" class="active">Upload Marks</a>
+      <a href="#">Student List</a>
+      <a href="#">Reports</a>
+    </nav>
+    <a href="../index.html" class="logout">Logout</a>
+  </aside>
+  <main class="content">
+    <section>
+      <h3>Upload Marks</h3>
+      <div class="card">
+        <form>
+          <input type="text" placeholder="Academic Year" required>
+          <input type="text" placeholder="Student ID" required>
+          <input type="text" placeholder="Course Code" required>
+          <input type="text" placeholder="Course Name" required>
+          <input type="number" placeholder="Coursework Mark" required>
+          <input type="number" placeholder="Final Mark" required>
+          <input type="text" placeholder="Part" required>
+          <input type="text" placeholder="Semester" required>
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>

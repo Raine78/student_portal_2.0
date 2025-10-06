@@ -1,24 +1,31 @@
-{% extends "base.html" %}
-{% block title %}Admin Dashboard{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block content %}
-<div class="dashboard-container">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="dashboard">
+
+
   <aside class="sidebar">
     <div class="logo">⚙</div>
     <nav>
-      <a href="{{ url_for('admin_dashboard') }}" class="active">Dashboard</a>
-      <a href="{{ url_for('manage_users') }}">Manage Users</a>
-      <a href="{{ url_for('modules_page') }}">Modules</a>
+      <a href="#" class="active">Dashboard</a>
+      <a href="../templates/manage_users.html">Manage Users</a>
     </nav>
-    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    <a href="../index.html" class="logout">Logout</a>
   </aside>
+
 
   <main class="content">
     <header class="topbar">
       <input type="text" placeholder="Search...">
       <div class="profile">
-        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
-        <div><strong>{{ username }}</strong><br><small>Admin</small></div>
+        <img src="https://via.placeholder.com/40" alt="Profile">
+        <div><strong>Admin</strong><br><small>System Administrator</small></div>
       </div>
     </header>
 
@@ -27,12 +34,14 @@
       <p>Manage users and system settings from here.</p>
     </section>
 
-    <section class="cards-section">
+    <section>
+      <h3>Existing Users</h3>
       <div class="cards">
-        <div class="card"><strong>103</strong><br><small>Students</small></div>
-        <div class="card"><strong>60</strong><br><small>Lecturers</small></div>
+        <div class="card"><strong>103</strong><br><small>Students</small><br></div>
+        <div class="card"><strong>60</strong><br><small>Lecturers</small><br></div>
       </div>
     </section>
   </main>
-</div>
-{% endblock %}
+</body>
+
+</html>

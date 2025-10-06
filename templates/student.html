@@ -1,38 +1,97 @@
-{% extends "base.html" %}
-{% block title %}Student Dashboard{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block content %}
-<div class="dashboard-container">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="dashboard">
+
   <aside class="sidebar">
-    <div class="logo">🎓</div>
+    <div class="logo">
+      🎓
+    </div>
     <nav>
-      <a href="{{ url_for('student_dashboard') }}" class="active">Dashboard</a>
-      <a href="{{ url_for('new_registration') }}">Register Modules</a>
-      <a href="{{ url_for('results_page') }}">Results</a>
+      <a href="#" class="active">Dashboard</a>
+      <a href="../templates/new_registration.html">New Registration</a>
+      <a href="../templates/results.html">Examination Results</a>
+      <a href="../templates/coursework.html">Continuos Assessment</a>
     </nav>
-    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    <a href="index.html" class="logout">Logout</a>
   </aside>
 
   <main class="content">
+
     <header class="topbar">
       <input type="text" placeholder="Search...">
       <div class="profile">
-        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
-        <div><strong>{{ username }}</strong><br><small>Student</small></div>
+        <img src="https://via.placeholder.com/40" alt="Profile">
+        <div>
+          <strong>Personal Details</strong><br>
+          <p>Name:</p>
+          <p>ID NUMBER:</p>
+          <p>Adress:</p>
+          <small>2nd year 2025</small>
+        </div>
       </div>
     </header>
 
     <section class="banner">
-      <h2>Welcome, {{ username }}!</h2>
-      <p>Register for modules and check your results.</p>
+      <h2>Academic Details </h2>
+      <p>Student Number:.</p>
+      <p>Programme:</p>
+      <p>Registration Status:</p>
     </section>
 
-    <section class="cards-section">
+    <section>
+      <h3>Finance</h3>
       <div class="cards">
-        <div class="card"><strong>6</strong><br><small>Registered Modules</small></div>
-        <div class="card"><strong>45</strong><br><small>Credits</small></div>
+        <div class="card">
+          <h4>$745</h4>
+          <p>Total Payable</p>
+        </div>
+        <div class="card">
+          <h4>$345</h4>
+          <p>Total Paid</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Enrolled Courses</h3>
+      <form>
+        <table id="Enrolledcourses">
+          <tr>
+            <th>Course code</th>
+            <th>Course Name</th>
+            <th>Status</th>
+          </tr>
+          <tr>
+            <td>SCS1101</td>
+            <td>Introduction To Computer Science</td>
+            <td>Registered</td>
+          </tr>
+        </table>
+    </section>
+
+    <section>
+      <h3>Daily Notices</h3>
+      <div class="cards">
+        <div class="card notice">
+          <strong>Prelim Payment Due</strong>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a href="#">See more</a>
+        </div>
+        <div class="card notice">
+          <strong>Exam Schedule</strong>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a href="#">See more</a>
+        </div>
       </div>
     </section>
   </main>
-</div>
-{% endblock %}
+</body>
+
+</html>

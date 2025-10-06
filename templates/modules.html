@@ -1,51 +1,43 @@
-{% extends "base.html" %}
-{% block title %}Modules{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
 
-{% block content %}
-<div class="dashboard-container">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecturer Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+
+<body class="dashboard">
+
   <aside class="sidebar">
-    <div class="logo">{% if role == 'admin' %}⚙{% elif role == 'lecturer' %}📚{% else %}🎓{% endif %}</div>
+    <div class="logo">👨‍🏫</div>
     <nav>
-      <a href="{{ url_for(role + '_dashboard') }}">Dashboard</a>
-      <a href="{{ url_for('modules_page') }}" class="active">Modules</a>
-      {% if role == 'admin' %}<a href="{{ url_for('manage_users') }}">Manage Users</a>{% endif %}
+      <a href="lecturer.html">Dashboard</a>
+      <a href="modules.html" class="active">My Modules</a>
+      <a href="upload_marks.html">Upload Marks</a>
+      <a href="#">Student List</a>
+      <a href="#">Reports</a>
     </nav>
-    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    <a href="../index.html" class="logout">Logout</a>
   </aside>
 
   <main class="content">
-    <header class="topbar">
-      <input type="text" placeholder="Search modules...">
-      <div class="profile">
-        <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Profile">
-        <div><strong>{{ username }}</strong><br><small>{{ role|capitalize }}</small></div>
+    <section>
+      <h3>My Modules</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>SCS1101</h4>
+          <p>Intro to Programming</p>
+        </div>
+        <div class="card">
+          <h4>MTH102</h4>
+          <p>Calculus I</p>
+        </div>
+        <div class="card">
+          <h4>SCS2114</h4>
+          <p>Web Development</p>
+        </div>
       </div>
-    </header>
-
-    <section class="banner">
-      <h2>Modules</h2>
-      <p>View all available modules and details.</p>
     </section>
 
-    <section class="cards-section">
-      <table>
-        <tr>
-          <th>Module Code</th>
-          <th>Module Name</th>
-          <th>Credits</th>
-        </tr>
-        <tr>
-          <td>CS101</td>
-          <td>Introduction to Programming</td>
-          <td>15</td>
-        </tr>
-        <tr>
-          <td>CS102</td>
-          <td>Data Structures</td>
-          <td>15</td>
-        </tr>
-      </table>
-    </section>
-  </main>
-</div>
-{% endblock %}
+</html>
