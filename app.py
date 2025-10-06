@@ -3,7 +3,6 @@ import sqlite3, os
 
 app = Flask(__name__)
 app.secret_key = "supersecretkey"  # change before production
-
 DB_PATH = "student_portal.db"
 
 
@@ -14,15 +13,9 @@ def get_db_connection():
     return conn
 
 
-# ---------- Home ----------
-@app.route("/")
+# ---------- Index = Login ----------
+@app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template("index.html")
-
-
-# ---------- Login ----------
-@app.route("/login", methods=["GET", "POST"])
-def login():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
@@ -39,29 +32,35 @@ def login():
             session["username"] = user["username"]
             session["role"] = user["role"]
 
+            flash(f"Welcome, {user['username']}!", "success")
+
             if user["role"] == "admin":
                 return redirect(url_for("admin_dashboard"))
             elif user["role"] == "lecturer":
                 return redirect(url_for("lecturer_dashboard"))
             elif user["role"] == "student":
                 return redirect(url_for("student_dashboard"))
+            else:
+                flash("Unknown role detected!", "danger")
         else:
-            flash("Invalid credentials. Please try again.", "danger")
-    return render_template("login.html")
+            flash("Invalid username or password.", "danger")
+
+    return render_template("index.html")  # now your login page
 
 
 # ---------- Logout ----------
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("login"))
+    flash("You’ve been logged out.", "info")
+    return redirect(url_for("index"))
 
 
 # ---------- Student Dashboard ----------
 @app.route("/student")
 def student_dashboard():
     if session.get("role") != "student":
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
 
     conn = get_db_connection()
     results = conn.execute("""
@@ -73,11 +72,9 @@ def student_dashboard():
     conn.close()
 
     results_data = [
-        {
-            "course": row["course_name"],
-            "marks": row["marks"],
-            "status": "Pass" if row["marks"] >= 50 else "Carry"
-        } for row in results
+        {"course": row["course_name"], "marks": row["marks"],
+         "status": "Pass" if row["marks"] >= 50 else "Carry"}
+        for row in results
     ]
     return render_template("results.html", results=results_data, username=session["username"])
 
@@ -86,7 +83,7 @@ def student_dashboard():
 @app.route("/lecturer", methods=["GET", "POST"])
 def lecturer_dashboard():
     if session.get("role") != "lecturer":
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
 
     conn = get_db_connection()
     courses = conn.execute("""
@@ -115,7 +112,7 @@ def lecturer_dashboard():
 @app.route("/admin")
 def admin_dashboard():
     if session.get("role") != "admin":
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
     return render_template("admin.html", username=session["username"])
 
 
@@ -123,7 +120,7 @@ def admin_dashboard():
 @app.route("/admin/users", methods=["GET", "POST"])
 def manage_users():
     if session.get("role") != "admin":
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
 
     conn = get_db_connection()
 
@@ -144,11 +141,11 @@ def manage_users():
     return render_template("manage_users.html", users=users, username=session["username"])
 
 
-# ---------- Manage Courses/Modules ----------
+# ---------- Manage Modules ----------
 @app.route("/admin/modules", methods=["GET", "POST"])
 def manage_modules():
     if session.get("role") != "admin":
-        return redirect(url_for("login"))
+        return redirect(url_for("index"))
 
     conn = get_db_connection()
 
